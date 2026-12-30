@@ -1,0 +1,6 @@
+{
+  "name": "Medical Manpower Consultancy Agency",
+  "description": "An interactive medical manpower consultancy website and complete clinical recruitment platform featuring employer and medical professional portals, CV uploads, job vacancy posting, online applications, and an administrator management dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

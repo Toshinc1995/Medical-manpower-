@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized platform administrator roster entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Core authenticated account record defining portal role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["employer", "professional"] },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "pending", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "displayName", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 100 },
+        "country": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "city", "country", "updatedAt"]
+    },
+    "CandidateCV": {
+      "title": "CandidateCV",
+      "description": "Master CV document uploaded by a medical professional (max 500KB raw).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "number" },
+        "contentBase64": { "type": "string", "maxLength": 700000 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fileName", "mimeType", "sizeBytes", "contentBase64", "summary", "uploadedAt"]
+    },
+    "EmployerProfile": {
+      "title": "EmployerProfile",
+      "description": "Healthcare employer organization profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "facilityType": { "type": "string", "enum": ["Hospital", "Specialist Clinic", "Diagnostic Center", "Nursing & Care Home", "Telehealth Network", "Pharmaceutical & Research"] },
+        "accreditationNumber": { "type": "string", "maxLength": 80 },
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "contactEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 100 },
+        "country": { "type": "string", "maxLength": 100 },
+        "website": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "organizationName", "facilityType", "accreditationNumber", "contactName", "contactEmail", "phone", "city", "country", "website", "description", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "ProfessionalProfile": {
+      "title": "ProfessionalProfile",
+      "description": "Registered medical professional profile and credentials.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "specialty": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "roleTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "licenseNumber": { "type": "string", "maxLength": 80 },
+        "yearsExperience": { "type": "number" },
+        "location": { "type": "string", "maxLength": 120 },
+        "availability": { "type": "string", "enum": ["Immediate", "Within 2 Weeks", "Within 30 Days", "Open to Offers"] },
+        "bio": { "type": "string", "maxLength": 1500 },
+        "cvFileName": { "type": "string", "maxLength": 180 },
+        "cvSizeBytes": { "type": "number" },
+        "hasCv": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "phone", "specialty", "roleTitle", "licenseNumber", "yearsExperience", "location", "availability", "bio", "cvFileName", "cvSizeBytes", "hasCv", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "JobVacancy": {
+      "title": "JobVacancy",
+      "description": "Medical job vacancy posted by a registered employer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employerName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "facilityType": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "specialty": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "department": { "type": "string", "maxLength": 100 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "contractType": { "type": "string", "enum": ["Full-Time", "Part-Time", "Locum Tenens", "Contract", "Travel Assignment"] },
+        "shiftPattern": { "type": "string", "maxLength": 100 },
+        "salaryRange": { "type": "string", "maxLength": 100 },
+        "experienceRequired": { "type": "string", "maxLength": 80 },
+        "qualifications": { "type": "string", "maxLength": 1200 },
+        "description": { "type": "string", "minLength": 20, "maxLength": 4000 },
+        "deadline": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["pending", "active", "closed", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "employerUid", "employerName", "facilityType", "title", "specialty", "department", "location", "contractType", "shiftPattern", "salaryRange", "experienceRequired", "qualifications", "description", "deadline", "status", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Online job application submitted by a medical professional.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "maxLength": 160 },
+        "employerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employerName": { "type": "string", "maxLength": 160 },
+        "applicantUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "applicantEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "applicantPhone": { "type": "string", "maxLength": 40 },
+        "specialty": { "type": "string", "maxLength": 100 },
+        "licenseNumber": { "type": "string", "maxLength": 80 },
+        "yearsExperience": { "type": "number" },
+        "availability": { "type": "string", "maxLength": 60 },
+        "coverLetter": { "type": "string", "maxLength": 3000 },
+        "cvFileName": { "type": "string", "maxLength": 180 },
+        "cvMimeType": { "type": "string", "maxLength": 120 },
+        "cvSizeBytes": { "type": "number" },
+        "hasAttachment": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["submitted", "under_review", "shortlisted", "interview", "offered", "rejected"] },
+        "employerNotes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "jobId", "jobTitle", "employerUid", "employerName", "applicantUid", "applicantName", "applicantEmail", "applicantPhone", "specialty", "licenseNumber", "yearsExperience", "availability", "coverLetter", "cvFileName", "cvMimeType", "cvSizeBytes", "hasAttachment", "status", "employerNotes", "createdAt", "updatedAt"]
+    },
+    "ApplicationCV": {
+      "title": "ApplicationCV",
+      "description": "Isolated CV attachment scoped to a single job application.",
+      "type": "object",
+      "properties": {
+        "applicationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "number" },
+        "contentBase64": { "type": "string", "maxLength": 700000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationId", "applicantUid", "employerUid", "fileName", "mimeType", "sizeBytes", "contentBase64", "createdAt"]
+    },
+    "AgencyInquiry": {
+      "title": "AgencyInquiry",
+      "description": "Public consultancy service inquiry submitted by healthcare leaders or candidates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "organization": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "serviceType": { "type": "string", "enum": ["Permanent Physician Placement", "Nursing & Critical Care Staffing", "Locum Tenens Coverage", "Hospital Workforce Advisory", "International Credentialing", "Career Placement Inquiry"] },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "contacted", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "organization", "phone", "serviceType", "message", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Administrator role roster."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Authenticated user role record."
+    },
+    "/users/{uid}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated user PII contact info."
+    },
+    "/users/{uid}/cv/current": {
+      "schema": { "$ref": "#/entities/CandidateCV" },
+      "description": "Private master CV attachment owned by the medical professional."
+    },
+    "/employers/{employerUid}": {
+      "schema": { "$ref": "#/entities/EmployerProfile" },
+      "description": "Registered hospital and healthcare employer accounts."
+    },
+    "/professionals/{professionalUid}": {
+      "schema": { "$ref": "#/entities/ProfessionalProfile" },
+      "description": "Registered medical professionals directory (admin and self only)."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobVacancy" },
+      "description": "Job vacancies posted by employers."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Job applications linking professionals and employers."
+    },
+    "/applications/{applicationId}/attachment/cv": {
+      "schema": { "$ref": "#/entities/ApplicationCV" },
+      "description": "Application-scoped CV attachment readable only by applicant, hiring employer, and admin."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/AgencyInquiry" },
+      "description": "Consultancy service requests submitted from the public website."
+    }
+  }
+}
